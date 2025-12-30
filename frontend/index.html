@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Okul Aile Birliği Portalı</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Login Ekranı -->
+    <div id="login-screen" class="login-screen">
+      <div class="login-container">
+        <div class="login-header">
+          <h1>Okul Aile Birliği</h1>
+          <p>Okul-Veli İletişim Platformu</p>
+        </div>
+        <form id="login-form" class="login-form">
+          <div class="form-group">
+            <label>E-posta</label>
+            <input
+              type="email"
+              id="login-email"
+              required
+              placeholder="ornek@email.com"
+            />
+          </div>
+          <div class="form-group">
+            <label>Şifre</label>
+            <input
+              type="password"
+              id="login-password"
+              required
+              placeholder="••••••••"
+            />
+          </div>
+          <div class="form-group">
+            <label>Giriş Türü</label>
+            <select id="login-role" required>
+              <option value="parent">Veli</option>
+              <option value="teacher">Öğretmen</option>
+              <option value="admin">Yönetim / Okul Aile Birliği</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-login">Giriş Yap</button>
+          <div class="demo-info">
+            <p><strong>Demo Hesaplar:</strong></p>
+            <p>Veli: ahmet@example.com</p>
+            <p>Öğretmen: ayse@example.com</p>
+            <p>Yönetim: mudur@example.com</p>
+            <div class="test-login-buttons">
+              <button type="button" data-email="ahmet@example.com" class="btn-test">Veli test girişi</button>
+              <button type="button" data-email="ayse@example.com" class="btn-test">Öğretmen test girişi</button>
+              <button type="button" data-email="mudur@example.com" class="btn-test">Yönetim test girişi</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Ana Uygulama -->
+    <div id="app" class="app-container" style="display: none">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Okul Aile Birliği</h2>
+          <div class="user-info" id="user-info">
+            <div class="user-avatar"></div>
+            <div class="user-details">
+              <div class="user-name" id="user-name">-</div>
+              <div class="user-role" id="user-role">-</div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" data-view="dashboard" class="nav-item active">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" data-view="announcements" class="nav-item">
+            <span class="nav-icon">📢</span>
+            <span>Duyurular</span>
+            <span class="badge" id="announcement-badge" style="display: none">0</span>
+          </a>
+          <a href="#" data-view="surveys" class="nav-item">
+            <span class="nav-icon">📝</span>
+            <span>Anketler</span>
+          </a>
+          <a href="#" data-view="meetings" class="nav-item">
+            <span class="nav-icon">📅</span>
+            <span>Toplantılar</span>
+          </a>
+          <a href="#" data-view="attendance" class="nav-item">
+            <span class="nav-icon">📌</span>
+            <span>Devamsızlık</span>
+          </a>
+          <a href="#" data-view="meals" class="nav-item">
+            <span class="nav-icon">🍽️</span>
+            <span>Yemek Bilgileri</span>
+          </a>
+          <a href="#" data-view="notifications" class="nav-item">
+            <span class="nav-icon">🔔</span>
+            <span>Bildirimler</span>
+            <span class="badge" id="notification-badge" style="display: none">0</span>
+          </a>
+          <a href="#" data-view="reports" class="nav-item" id="reports-nav" style="display: none">
+            <span class="nav-icon">📈</span>
+            <span>Raporlar</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="logout-btn" class="btn-logout">Çıkış Yap</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <h1 id="page-title">Dashboard</h1>
+          <div class="topbar-actions">
+            <button class="btn-icon" id="notifications-btn">
+              <span>🔔</span>
+              <span class="badge" id="topbar-notification-badge" style="display: none">0</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-area" id="content-area">
+          <!-- İçerik buraya dinamik olarak yüklenecek -->
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
